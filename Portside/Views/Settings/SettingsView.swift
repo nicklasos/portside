@@ -181,7 +181,8 @@ private struct NetworkSettings: View {
     }
 
     private var hasChanges: Bool {
-        parsed.map { $0.proxy != controller.settings.proxyPort || $0.dns != controller.settings.dnsPort } ?? true
+        controller.proxy.state.hasFailed
+            || parsed.map { $0.proxy != controller.settings.proxyPort || $0.dns != controller.settings.dnsPort } ?? true
     }
 
     private func apply() {

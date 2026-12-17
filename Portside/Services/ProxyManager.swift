@@ -8,6 +8,14 @@ enum ProxyState: Equatable {
     case running
     case portConflict(PortOwner?)
     case failed(String)
+
+    /// The proxy could not start, so applying settings should retry even with unchanged ports.
+    var hasFailed: Bool {
+        switch self {
+        case .portConflict, .failed: true
+        case .stopped, .starting, .running: false
+        }
+    }
 }
 
 /// Runs the bundled Caddy as a child process and keeps its config in sync with the sites.

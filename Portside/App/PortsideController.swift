@@ -338,9 +338,9 @@ final class PortsideController {
         endToEnd = nil
     }
 
-    /// Applies edited ports, restarting only the servers whose port changed.
+    /// Applies edited ports, restarting the servers whose port changed and a proxy that failed to start.
     func applyNetworkSettings(proxyPort: Int, dnsPort: Int, adminPort: Int) async {
-        let proxyChanged = proxyPort != settings.proxyPort || adminPort != settings.caddyAdminPort
+        let proxyChanged = proxyPort != settings.proxyPort || adminPort != settings.caddyAdminPort || proxy.state.hasFailed
         let dnsChanged = dnsPort != settings.dnsPort
         settings.proxyPort = proxyPort
         settings.caddyAdminPort = adminPort
