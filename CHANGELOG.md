@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- Each additional process in the site editor has a **Start with site** checkbox. With it off, starting the site, **Start All**, and auto-start at launch skip that process, and its box is dimmed. You can still start it on its own from the site's menu or the logs window.
+
+### Fixed
+
+- **Apply** in Settings › Network retries a proxy that failed to start, such as after a port conflict, even when the ports are unchanged.
+
 ## [0.2.0] - 2026-10-24
 
 ### Added
