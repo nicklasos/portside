@@ -10,7 +10,7 @@ Run the whole suite from the repository root:
 xcodebuild -project Portside.xcodeproj -scheme Portside -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 ```
 
-This is the command CI runs in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). The suite has 165 tests, which run in about 30 seconds after the build. `grep -h "func test" PortsideTests/*.swift | wc -l` counts them. It needs no network, no administrator password, and no bundled Caddy. The process tests spawn real `/bin/zsh` processes, and the DNS tests bind UDP sockets on loopback.
+This is the command CI runs in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). The suite has 167 tests, which run in about 30 seconds after the build. `grep -h "func test" PortsideTests/*.swift | wc -l` counts them. It needs no network, no administrator password, and no bundled Caddy. The process tests spawn real `/bin/zsh` processes, and the DNS tests bind UDP sockets on loopback.
 
 To run one test class, add `-only-testing`:
 
@@ -123,6 +123,8 @@ These tests script the lookup and the HTTP request through `SuffixProbes`.
 | `testEnvironmentReachesTheChild` | `PORT`, `PORTSIDE_SITE`, and the other variables reach the command. |
 | `testProcessIgnoringSigtermIsKilledWithinSixSeconds` | A process that ignores `SIGTERM` gets `SIGKILL` after the 5 second grace period. |
 | `testApplyRestartsOnlyChangedProcessesAndStopsRemovedOnes` | Editing a running site restarts only the changed processes. |
+| `testStartingASiteSkipsDisabledProcessesButOneCanStillStartAlone` | Starting a site leaves a process with "Start with site" off stopped, and that process still starts on its own. |
+| `testProcessWithoutIsEnabledDecodesAsEnabled` | A saved process from before the setting existed loads as started with the site. |
 | `testStaticSiteTogglesWithoutSpawningMain` | Starting a static site enables the folder without a process, starts extras that have a command, and leaves extras with a blank command stopped. |
 | `testBadWorkingDirectoryFails` | A missing working directory gives `failed`. |
 | `testCommandOutputIsCapturedAndFinishingReportsItsCodeNotACrash` | A site command's output lands in its buffer, and its exit code 0 or 2 reaches `onCommandFinished`, never `onUnexpectedExit`. |

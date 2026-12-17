@@ -37,6 +37,13 @@ struct ProcessEditorView: View {
 
     private var fields: some View {
         Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: EditorLayout.labelSpacing, verticalSpacing: 6) {
+            if !isMain {
+                GridRow {
+                    Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                    Toggle("Start with site", isOn: $process.isEnabled)
+                        .help("When off, starting the site skips this process. You can still start it on its own.")
+                }
+            }
             GridRow {
                 label("Label")
                 HStack(spacing: 8) {

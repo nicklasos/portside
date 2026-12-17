@@ -140,6 +140,7 @@ struct SiteEditorView: View {
                         draft.extras.removeAll { $0.id == extra.id }
                     }
                     .editorBox()
+                    .opacity(extra.isEnabled ? 1 : 0.6)
                 }
                 Button {
                     draft.extras.append(newExtra())

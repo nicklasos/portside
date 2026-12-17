@@ -64,7 +64,7 @@ final class ProcessManager {
     }
 
     func start(_ site: Site) async {
-        let idle = site.processes.filter { !state(of: $0.id).isAlive && children[$0.id] == nil }
+        let idle = site.processes.filter { $0.isEnabled && !state(of: $0.id).isAlive && children[$0.id] == nil }
         if site.isStatic, idle.contains(where: { $0.id == site.main.id }) { enableStatic(site) }
         let spawnable = idle.filter { !$0.isStatic }
         for p in spawnable { states[p.id] = .starting }

@@ -171,6 +171,25 @@ final class ProcessManagerTests: XCTestCase {
         XCTAssertEqual(none, [])
     }
 
+    func testStartingASiteSkipsDisabledProcessesButOneCanStillStartAlone() async throws {
+        let manager = makeManager()
+        let worker = ProcessConfig(label: "Worker", command: "sleep 30", port: 8187, isEnabled: false)
+        let site = makeSite("sleep 30", extras: [worker])
+        await manager.start(site)
+        try await waitUntil("main running") { manager.state(of: site.main.id) == .running }
+        XCTAssertEqual(manager.state(of: worker.id), .stopped)
+        XCTAssertEqual(manager.status(of: site), .running)
+
+        await manager.start(worker, in: site)
+        try await waitUntil("worker running") { manager.state(of: worker.id) == .running }
+    }
+
+    func testProcessWithoutIsEnabledDecodesAsEnabled() throws {
+        let json = #"{"label":"API","command":"make dev","port":8181}"#
+        let process = try JSONDecoder().decode(ProcessConfig.self, from: Data(json.utf8))
+        XCTAssertTrue(process.isEnabled)
+    }
+
     func testStaticSiteTogglesWithoutSpawningMain() async throws {
         let manager = makeManager()
         let site = makeSite("", extras: [

@@ -11,11 +11,13 @@ struct ProcessConfig: Identifiable, Codable, Hashable {
     var env: [String: String] = [:]
     /// Pass the browser's `Host` header through instead of rewriting it to the upstream.
     var preserveHost: Bool = false
+    /// Off: starting the site skips this process; it can still be started on its own.
+    var isEnabled: Bool = true
 
     var upstream: String { "\(host):\(port)" }
     var isStatic: Bool { command.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    init(id: UUID = .init(), label: String, command: String, host: String = "localhost", port: Int, subdomain: String? = nil, workingDirectory: String? = nil, env: [String: String] = [:], preserveHost: Bool = false) {
+    init(id: UUID = .init(), label: String, command: String, host: String = "localhost", port: Int, subdomain: String? = nil, workingDirectory: String? = nil, env: [String: String] = [:], preserveHost: Bool = false, isEnabled: Bool = true) {
         self.id = id
         self.label = label
         self.command = command
@@ -25,6 +27,7 @@ struct ProcessConfig: Identifiable, Codable, Hashable {
         self.workingDirectory = workingDirectory
         self.env = env
         self.preserveHost = preserveHost
+        self.isEnabled = isEnabled
     }
 
     init(from decoder: Decoder) throws {
@@ -38,5 +41,6 @@ struct ProcessConfig: Identifiable, Codable, Hashable {
         workingDirectory = try c.decodeIfPresent(String.self, forKey: .workingDirectory)
         env = try c.decodeIfPresent([String: String].self, forKey: .env) ?? [:]
         preserveHost = try c.decodeIfPresent(Bool.self, forKey: .preserveHost) ?? false
+        isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
     }
 }

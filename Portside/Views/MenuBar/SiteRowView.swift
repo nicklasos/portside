@@ -114,7 +114,8 @@ struct SiteRowView: View {
         site.processes.map { p in
             let name = p.label.isEmpty ? p.command : p.label
             let state = controller.processes.state(of: p.id)
-            return "\(name.isEmpty ? "Static files" : name): \(p.isStatic && state == .running ? "Serving" : state.summary)"
+            let summary = p.isStatic && state == .running ? "Serving" : state.summary
+            return "\(name.isEmpty ? "Static files" : name): \(summary)\(p.isEnabled ? "" : " (not started with site)")"
         }.joined(separator: "\n")
     }
 
